@@ -1,8 +1,3 @@
-
-// ========================================
-// GET HTML ELEMENTS
-// ========================================
-
 const userTable = document.getElementById("userTable");
 const totalUsers = document.getElementById("totalUsers");
 const activeUsers = document.getElementById("activeUsers");
