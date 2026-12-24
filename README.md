@@ -2,7 +2,6 @@
 
 This repository contains the final version of my Web Technology course project.
 
-## Original Repository
 
 The initial development work is available here:
 
