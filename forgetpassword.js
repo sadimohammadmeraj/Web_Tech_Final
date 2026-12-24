@@ -1,4 +1,3 @@
-
 const form = document.getElementById("forgotForm");
 
 const email = document.getElementById("email");
