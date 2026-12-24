@@ -1,5 +1,3 @@
-
-// Option 1: Password Recovery
 function passwordRecovery() {
 
     let email = prompt("Enter your registered email:");
