@@ -2,210 +2,80 @@
 
 require_once "config.php";
 
-// Check admin login session
-if (
-    !isset($_SESSION["admin_logged_in"]) ||
-    $_SESSION["admin_logged_in"] !== true
-) {
+// Check admin login
+
+if (!isset($_SESSION["admin_logged_in"])) {
+
     header("Location: adminLogin.php");
     exit();
+
 }
 
-// Get admin information
-$adminUsername = $_SESSION["admin_username"];
+if ($_SESSION["admin_logged_in"] != true) {
+
+    header("Location: adminLogin.php");
+    exit();
+
+}
+
+// Get admin username
+
+$admin_username = $_SESSION["admin_username"];
 
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Admin Dashboard</title>
 
     <link rel="stylesheet" href="adminDashboard.css">
+
 </head>
 
 <body>
 
-    <div class="dashboard-container">
+    <h2>Admin Dashboard</h2>
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
+    <h3>
+        Welcome,
+        <?php echo htmlspecialchars($admin_username); ?>
+    </h3>
 
-            <h2 class="logo">ADMIN PANEL</h2>
+    <hr>
 
-            <ul class="sidebar-menu">
+    <h3>ADMIN PANEL</h3>
 
-                <li class="active">
-                    <a href="adminDashboard.php">Dashboard</a>
-                </li>
+    <ul>
 
-                <li>
-                    <a href="manageUsers.html">Manage Users</a>
-                </li>
+        <li><a href="adminDashboard.php">Dashboard</a></li>
 
-                <li>
-                    <a href="modifyUniversity.html">Modify</a>
-                </li>
+        <li><a href="manageUsers.html">Manage Users</a></li>
 
-                <!-- University Menu -->
-                <li class="university-menu">
+        <li><a href="modifyUniversity.html">Modify</a></li>
 
-                    <button type="button" class="menu-toggle"
-                        id="universityToggle"
-                        aria-expanded="false"
-                        aria-controls="universitySubmenu">
+        <li><a href="notifications.html">Notifications</a></li>
 
-                        <span>University</span>
-                        <span id="universityArrow">+</span>
+        <li><a href="settings.html">Settings</a></li>
 
-                    </button>
+        <li><a href="profile.html">Profile</a></li>
 
-                    <!-- University Submenu -->
-                    <ul class="submenu" id="universitySubmenu" hidden>
+        <li><a href="reports.html">Reports</a></li>
 
-                        <li>
-                            <a href="#" id="publicUniversityLink">
-                                Public University
-                            </a>
-                        </li>
+        <li><a href="logout.php">Logout</a></li>
 
-                        <li>
-                            <a href="privateDashboard.html">
-                                Private University
-                            </a>
-                        </li>
+    </ul>
 
-                    </ul>
+    <hr>
 
-                </li>
+    <h3>Dashboard Overview</h3>
 
-                <li>
-                    <a href="notifications.html">Notifications</a>
-                </li>
+    <p>Total Users: 0</p>
 
-                <li>
-                    <a href="settings.html">Settings</a>
-                </li>
+    <p>Total Notifications: 0</p>
 
-                <li>
-                    <a href="profile.html">Profile</a>
-                </li>
-
-                <li>
-                    <a href="reports.html">Reports</a>
-                </li>
-
-            </ul>
-
-            <!-- Logout -->
-            <div class="logout-section">
-                <button id="logoutBtn">Logout</button>
-            </div>
-
-        </aside>
-
-
-        <!-- Main Content -->
-        <main class="main-content">
-
-            <!-- Top Navigation -->
-            <header class="topbar">
-
-                <h2>Dashboard</h2>
-
-                <div class="admin-info">
-
-                    <span>
-                        Welcome,
-                        <?php echo htmlspecialchars($adminUsername); ?>
-                    </span>
-
-                </div>
-
-            </header>
-
-
-            <!-- Welcome Section -->
-            <section class="welcome-section">
-
-                <h1>Welcome to Admin Dashboard!</h1>
-
-                <p>
-                    Manage your website and monitor activities from here.
-                </p>
-
-            </section>
-
-
-            <!-- Dashboard Cards -->
-            <section class="dashboard-cards">
-
-                <div class="card">
-                    <h3>Total Users</h3>
-                    <h1 id="totalUsers">0</h1>
-                    <p>Registered Users</p>
-                </div>
-
-                <div class="card">
-                    <h3>Active Users</h3>
-                    <h1 id="activeUsers">0</h1>
-                    <p>Currently Active</p>
-                </div>
-
-                <div class="card">
-                    <h3>New Registrations</h3>
-                    <h1 id="newUsers">0</h1>
-                    <p>Recent Registrations</p>
-                </div>
-
-                <div class="card">
-                    <h3>Notifications</h3>
-                    <h1 id="totalNotifications">0</h1>
-                    <p>New Notifications</p>
-                </div>
-
-            </section>
-
-
-            <!-- Recent Activities -->
-            <section class="recent-activities">
-
-                <h2>Recent Activities</h2>
-
-                <table>
-
-                    <thead>
-                        <tr>
-                            <th>User</th>
-                            <th>Activity</th>
-                            <th>Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="activityTable">
-
-                        <tr>
-                            <td colspan="4">
-                                No recent activities available.
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </section>
-
-        </main>
-
-    </div>
-
-    <script src="adminDashboard.js"></script>
+    <p>Recent Activities</p>
 
 </body>
 </html>
