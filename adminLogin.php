@@ -2,150 +2,95 @@
 
 require_once "config.php";
 
-// Already logged in? Go to dashboard
-if (isset($_SESSION["admin_logged_in"]) &&
-    $_SESSION["admin_logged_in"] === true) {
+// If admin is already logged in
 
-    header("Location: adminDashboard.php");
-    exit();
+if (isset($_SESSION["admin_logged_in"])) {
+
+    if ($_SESSION["admin_logged_in"] == true) {
+
+        header("Location: adminDashboard.php");
+        exit();
+
+    }
+
 }
 
-// Get remembered username
-$rememberedUsername = $_COOKIE["admin_username"] ?? "";
+// Remember username using cookie
 
-// Get login error
-$error = $_SESSION["login_error"] ?? "";
-unset($_SESSION["login_error"]);
+$remembered_username = "";
+
+if (isset($_COOKIE["admin_username"])) {
+
+    $remembered_username = $_COOKIE["admin_username"];
+
+}
+
+// Login error message
+
+$error = "";
+
+if (isset($_SESSION["login_error"])) {
+
+    $error = $_SESSION["login_error"];
+
+    unset($_SESSION["login_error"]);
+
+}
 
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Admin Login Page</title>
+    <title>Admin Login</title>
 
     <link rel="stylesheet" href="adminLogin.css">
 </head>
 
 <body>
 
-    <div class="container">
+    <h2>Admin Login</h2>
 
-        <!-- Left Side: Login Form -->
-        <div class="login-section">
+    <?php
 
-            <h1>Admin Login</h1>
+    if (!empty($error)) {
 
-            <p class="subtitle">
-                Welcome back! Please login to Admin account.
-            </p>
+        echo "<p style='color:red;'>$error</p>";
 
-            <form id="adminForm" action="loginProcess.php" method="POST">
+    }
 
-                <div class="adminLogin-group">
+    ?>
 
-                    <label for="username">User Name</label>
+    <form action="loginProcess.php" method="POST">
 
-                    <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        placeholder="Enter your name"
-                        value="<?php echo htmlspecialchars($rememberedUsername); ?>"
-                        required
-                    >
+        <label>Username:</label>
+        <input
+            type="text"
+            name="username"
+            value="<?php echo htmlspecialchars($remembered_username); ?>"
+            required
+        >
 
-                </div>
+        <br><br>
 
-                <div class="adminLogin-group">
+        <label>Email:</label>
+        <input type="email" name="email" required>
 
-                    <label for="email">Email</label>
+        <br><br>
 
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="Enter your email"
-                        required
-                    >
+        <label>Password:</label>
+        <input type="password" name="password" required>
 
-                </div>
+        <br><br>
 
-                <div class="adminLogin-group">
+        <input type="checkbox" name="remember" value="yes">
+        Remember Me
 
-                    <label for="password">Password</label>
+        <br><br>
 
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Enter your password"
-                        required
-                    >
+        <input type="submit" value="Login">
 
-                    <div class="forgot-password">
-                        <a href="forgetPassword.html">
-                            Forgot Password?
-                        </a>
-                    </div>
-
-                </div>
-
-                <!-- Remember Me Cookie -->
-                <div class="adminLogin-group">
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="remember"
-                            value="1"
-                            <?php echo $rememberedUsername !== "" ? "checked" : ""; ?>
-                            style="width: auto;"
-                        >
-                        Remember Me
-                    </label>
-
-                </div>
-
-                <!-- Error Message -->
-                <?php if ($error !== ""): ?>
-
-                    <p style="color: red; margin-bottom: 15px;">
-                        <?php echo htmlspecialchars($error); ?>
-                    </p>
-
-                <?php endif; ?>
-
-                <div class="button-group">
-
-                    <button type="submit">Login</button>
-
-                    <button type="reset" class="clear-btn">
-                        Clear
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
-        <!-- Right Side: Image -->
-        <div class="image-section">
-
-            <img src="admin.jpg" alt="Admin Illustration">
-
-            <h2>Admin LogIn</h2>
-
-            <p>Manage Admission Orbit Website.</p>
-
-        </div>
-
-    </div>
+    </form>
 
 </body>
 </html>
